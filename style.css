@@ -1,0 +1,184 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background: linear-gradient(to bottom, #1a6fb4 75%, #555 25%);
+}
+
+
+.sun {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, #fff9d0, #ffaa00);
+    border-radius: 50%;
+    top: 60px;
+    right: 80px;
+    box-shadow: 0 0 50px #fb9f00e1;
+    z-index: 1;
+}
+
+.cloud {
+    position: absolute;
+    background: white;
+    opacity: 0.95;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.cloud-1 {
+    top: 70px;
+    left: 10%;
+    width: 180px;
+    height: 60px;
+}
+
+.cloud-1::before,
+.cloud-1::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.cloud-1::before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 25px;
+}
+
+.cloud-1::after {
+    width: 40px;
+    height: 40px;
+    top: -20px;
+    right: 25px;
+}
+
+.cloud-2 {
+    top: 130px;
+    left: 70%;
+    width: 120px;
+    height: 40px;
+}
+
+.cloud-2::before, .cloud-2::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.cloud-2::before {
+    width: 30px;
+    height: 30px;
+    top: -15px;
+    left: 10px;
+}
+
+.cloud-2::after {
+    width: 25px;
+    height: 25px;
+    top: -12px;
+    right: 10px;
+}
+
+.car {
+    position: absolute;
+    width: 200px;
+    height: 60px;
+    bottom: 25%;
+    left: -200px;
+    animation: drive 4.5s cubic-bezier(0.2, 0, 0.8, 1) forwards;
+    z-index: 10;
+    transform-origin: left center;
+}
+
+.car-body {
+    position: absolute;
+    width: 190px;
+    height: 40px;
+    background: linear-gradient(to bottom, #1976D2, #1976D2);
+    border-radius: 15px 15px 0 0;
+    bottom: 0;
+    left: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    z-index: 3;
+}
+
+.car-top {
+    position: absolute;
+    width: 110px;
+    height: 50px;
+    background: linear-gradient(to bottom, #1976D2, #1976D2);
+    border-radius: 10px 10px 0 0;
+    bottom: 10px;
+    left: 45px;
+    z-index: 4;
+}
+
+.wheel-front {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: #212121;
+    border-radius: 50%;
+    bottom: -10px;
+    left: 40px;
+    z-index: 1;
+    animation: wheelRotate 4.5s linear forwards;
+}
+
+.wheel-front::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #BDBDBD;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.wheel-back {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: #212121;
+    border-radius: 50%;
+    bottom: -10px;
+    right: 40px;
+    z-index: 1;
+    animation: wheelRotate 4.5s linear forwards;
+}
+
+.wheel-back::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #BDBDBD;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes drive {
+    0% {
+        left: -200px;
+        transform: scale(0.8);
+    }
+    10% {
+        transform: scale(0.9);
+    }
+    30% {
+        transform: scale(1.0);
+    }
+    100% {
+        left: calc(100% - 250px);
+        transform: scale(1.0);
+    }
+}
